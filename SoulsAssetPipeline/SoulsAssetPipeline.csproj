@@ -46,13 +46,18 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="AssimpNet" Version="4.1.0" />
     <PackageReference Include="TeximpNet" Version="1.4.3" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Havoc\Havoc.csproj" />
     <ProjectReference Include="..\SoulsFormats\SoulsFormats\SoulsFormats.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="AssimpNet">
+      <HintPath>..\..\..\assimp-net\AssimpNet\bin\Net46-Debug\AssimpNet.dll</HintPath>
+    </Reference>
   </ItemGroup>
 
   <ItemGroup>
