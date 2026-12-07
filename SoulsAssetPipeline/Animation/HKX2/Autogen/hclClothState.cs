@@ -13,6 +13,7 @@ namespace HKX2
         public List<hclClothStateBufferAccess> m_usedBuffers;
         public List<hclClothStateTransformSetAccess> m_usedTransformSets;
         public List<uint> m_usedSimCloths;
+        public hclStateDependencyGraph m_dependencyGraph;
         
         public override void Read(PackFileDeserializer des, BinaryReaderEx br)
         {

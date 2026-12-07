@@ -16,7 +16,10 @@ namespace HKX2
         public sbyte m_pinchDetectionPriority;
         public float m_pinchDetectionRadius;
         public hclShape m_shape;
-        
+        public ulong m_userData;
+        public bool m_virtualCollisionPointCollisionEnabled;
+        public bool m_enabled;
+
         public override void Read(PackFileDeserializer des, BinaryReaderEx br)
         {
             base.Read(des, br);

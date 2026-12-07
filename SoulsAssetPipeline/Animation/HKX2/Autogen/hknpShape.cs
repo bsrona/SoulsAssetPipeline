@@ -37,6 +37,11 @@ namespace HKX2
             IS_TRIANGLE_OR_QUAD_SHAPE = 2048,
             IS_QUAD_SHAPE = 4096,
         }
+
+        public hknpShape()
+        {
+
+        }
         
         public FlagsEnum m_flags;
         public hknpShapeType.Enum m_type;

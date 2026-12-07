@@ -24,14 +24,11 @@ namespace HKX2
             USAGE_READ_BEFORE_WRITE = 8,
         }
         
-        public byte m_perComponentFlags_0;
-        public byte m_perComponentFlags_1;
+        public List<byte> m_perComponentFlags;
         public List<hclTransformSetUsageTransformTracker> m_perComponentTransformTrackers;
         
         public virtual void Read(PackFileDeserializer des, BinaryReaderEx br)
         {
-            m_perComponentFlags_0 = br.ReadByte();
-            m_perComponentFlags_1 = br.ReadByte();
             br.ReadUInt32();
             br.ReadUInt16();
             m_perComponentTransformTrackers = des.ReadClassArray<hclTransformSetUsageTransformTracker>(br);
@@ -39,8 +36,6 @@ namespace HKX2
         
         public virtual void Write(PackFileSerializer s, BinaryWriterEx bw)
         {
-            bw.WriteByte(m_perComponentFlags_0);
-            bw.WriteByte(m_perComponentFlags_1);
             bw.WriteUInt32(0);
             bw.WriteUInt16(0);
             s.WriteClassArray<hclTransformSetUsageTransformTracker>(bw, m_perComponentTransformTrackers);

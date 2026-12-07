@@ -10,6 +10,7 @@ using System.IO;
 using System.Linq;
 using System.Numerics;
 using System.Reflection;
+using System.Runtime.Serialization.Formatters;
 using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Linq;
@@ -534,15 +535,7 @@ namespace SoulsAssetPipeline.Animation
 		{
             object value = ConvertHkValue(hkValueObject, objectDic);
 
-            if (hkValueObject.Type.Format == HkTypeFormat.Array)
-            {
-				List<object> elements = value as List<object>;
-                if (elements != null)
-                {
-					value = Activator.CreateInstance(fieldInfo.FieldType);
-					AddElements(value, elements);
-				}
-			}
+            value = FillAsArray(fieldInfo, hkValueObject, value);
 
 			fieldInfo.SetValue(hkObject, value);
 		}
@@ -721,7 +714,7 @@ namespace SoulsAssetPipeline.Animation
 								);
 								value = result;
 							}
-							else if(hkType.Name == "hkMatrix3" || hkType.Name == "hkMatrix3")
+							else if(hkType.Name == "hkMatrix3" || hkType.Name == "hkMatrix3f")
 							{
 								Matrix4x4 result = new Matrix4x4
 								(
@@ -729,6 +722,17 @@ namespace SoulsAssetPipeline.Animation
 									(float)array[4], (float)array[5], (float)array[6], (float)array[7],
 									(float)array[8], (float)array[9], (float)array[10], (float)array[11],
 									0, 0, 0, 1
+								);
+								value = result;
+							}
+							else if(hkType.Name == "hkMatrix4" || hkType.Name == "hkMatrix4f")
+							{
+								Matrix4x4 result = new Matrix4x4
+								(
+									(float)array[0], (float)array[1], (float)array[2], (float)array[3],
+									(float)array[4], (float)array[5], (float)array[6], (float)array[7],
+									(float)array[8], (float)array[9], (float)array[10], (float)array[11],
+									(float)array[12], (float)array[13], (float)array[14], (float)array[15]
 								);
 								value = result;
 							}
@@ -747,6 +751,23 @@ namespace SoulsAssetPipeline.Animation
             return value;
         }
 
+        static object FillAsArray(FieldInfo fieldInfo, IHkObject hkValueObject, object value)
+        {
+            object result = value;
+
+            if (hkValueObject.Type.Format == HkTypeFormat.Array)
+            {
+				List<object> elements = value as List<object>;
+                if (elements != null)
+                {
+					result = Activator.CreateInstance(fieldInfo.FieldType);
+					AddElements(result, elements);
+				}
+			}
+
+            return result;
+        }
+
         static void AddElements(object target, List<object> source)
         {
             MethodInfo method = target.GetType().GetMethod("Add");
@@ -755,9 +776,20 @@ namespace SoulsAssetPipeline.Animation
             for (int i = 0; i < source.Count; ++i)
             {
                 object element = source[i];
-                parameters[0] = element;
-                method.Invoke(target, parameters);
-            }
-        }
+
+                if (element is List<object>)
+                {
+                    object value = Activator.CreateInstance(target.GetType().GetGenericArguments()[0]);
+					AddElements(value, element as List<object>);
+					parameters[0] = value;
+				}
+				else
+                {
+					parameters[0] = element;
+				}
+
+				method.Invoke(target, parameters);
+			}
+		}
 	}
 }

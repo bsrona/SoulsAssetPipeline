@@ -32,7 +32,12 @@ namespace HKX2
         public uint m_numLandscapeCollidableParticles;
         public bool m_doNormals;
         public hclSimClothDataTransferMotionData m_transferMotionData;
-        
+        public List<uint> m_simOpIds;
+        public bool m_transferMotionEnabled;
+        public bool m_landscapeCollisionEnabled;
+        public bool m_pinchDetectionEnabled;
+        public List<hclVirtualCollisionPointsData> m_virtualCollisionPointsData;
+
         public override void Read(PackFileDeserializer des, BinaryReaderEx br)
         {
             base.Read(des, br);

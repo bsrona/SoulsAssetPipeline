@@ -4,7 +4,7 @@ using System.Numerics;
 
 namespace HKX2
 {
-    public enum ScaleNormalBehaviour
+    public enum ScaleNormalBehaviour : uint
     {
         SCALE_NORMAL_IGNORE = 0,
         SCALE_NORMAL_APPLY = 1,

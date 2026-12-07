@@ -8,7 +8,7 @@ namespace HKX2
     {
         public override uint Signature { get => 4283377091; }
         
-        public enum ScaleNormalBehaviour
+        public enum ScaleNormalBehaviour : uint
         {
             SCALE_NORMAL_IGNORE = 0,
             SCALE_NORMAL_APPLY = 1,

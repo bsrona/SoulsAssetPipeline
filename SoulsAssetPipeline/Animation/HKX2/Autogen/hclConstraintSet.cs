@@ -14,8 +14,9 @@ namespace HKX2
         public override uint Signature { get => 789956651; }
         
         public string m_name;
-        
-        public override void Read(PackFileDeserializer des, BinaryReaderEx br)
+		public uint m_type;
+
+		public override void Read(PackFileDeserializer des, BinaryReaderEx br)
         {
             base.Read(des, br);
             m_name = des.ReadStringPointer(br);

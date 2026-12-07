@@ -9,7 +9,10 @@ namespace HKX2
         public override uint Signature { get => 288448265; }
         
         public List<hclBendStiffnessConstraintSetLink> m_links;
-        public bool m_useRestPoseConfig;
+
+        public float m_maxRestPoseHeightSq;
+		public bool m_clampBendStiffness;
+		public bool m_useRestPoseConfig;
         
         public override void Read(PackFileDeserializer des, BinaryReaderEx br)
         {

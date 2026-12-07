@@ -10,6 +10,7 @@ namespace HKX2
         
         public List<hclObjectSpaceDeformerLocalBlockPN> m_localPNs;
         public List<hclObjectSpaceDeformerLocalBlockUnpackedPN> m_localUnpackedPNs;
+        public bool m_customSkinDeform;
         
         public override void Read(PackFileDeserializer des, BinaryReaderEx br)
         {

@@ -14,7 +14,8 @@ namespace HKX2
         public bool m_pinchDetectionEnabled;
         public sbyte m_pinchDetectionPriority;
         public float m_pinchDetectionRadius;
-        
+        public float m_collisionTolerance;
+
         public virtual void Read(PackFileDeserializer des, BinaryReaderEx br)
         {
             m_landscapeRadius = br.ReadSingle();

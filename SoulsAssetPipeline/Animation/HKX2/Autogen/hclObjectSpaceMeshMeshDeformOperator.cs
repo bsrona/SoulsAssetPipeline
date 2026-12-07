@@ -1,4 +1,5 @@
 using SoulsFormats;
+using System;
 using System.Collections.Generic;
 using System.Numerics;
 
@@ -8,7 +9,7 @@ namespace HKX2
     {
         public override uint Signature { get => 2143572305; }
         
-        public enum ScaleNormalBehaviour
+        public enum ScaleNormalBehaviour : uint
         {
             SCALE_NORMAL_IGNORE = 0,
             SCALE_NORMAL_APPLY = 1,

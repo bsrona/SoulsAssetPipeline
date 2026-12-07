@@ -4,7 +4,7 @@ using System.Numerics;
 
 namespace HKX2
 {
-    public enum ShapeType
+    public enum ShapeType : uint
     {
         SHAPE_SPHERE = 0,
         SHAPE_CYLINDER = 1,
@@ -24,6 +24,11 @@ namespace HKX2
         public float m_stiffness;
         public ShapeType m_shapeType;
         public bool m_applyNormalComponent;
+
+        public hclLocalRangeConstraintSet()
+        {
+
+        }
         
         public override void Read(PackFileDeserializer des, BinaryReaderEx br)
         {

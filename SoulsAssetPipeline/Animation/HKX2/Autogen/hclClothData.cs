@@ -4,7 +4,7 @@ using System.Numerics;
 
 namespace HKX2
 {
-    public enum Platform
+    public enum Platform : uint
     {
         HCL_PLATFORM_INVALID = 0,
         HCL_PLATFORM_WIN32 = 1,
@@ -37,6 +37,7 @@ namespace HKX2
         public List<hclClothState> m_clothStateDatas;
         public List<hclAction> m_actions;
         public Platform m_targetPlatform;
+		public List<hclStateTransition> m_stateTransitions;
         
         public override void Read(PackFileDeserializer des, BinaryReaderEx br)
         {

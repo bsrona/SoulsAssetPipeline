@@ -7,9 +7,10 @@ namespace HKX2
     public partial class hclShape : hkReferencedObject
     {
         public override uint Signature { get => 3048185014; }
-        
-        
-        public override void Read(PackFileDeserializer des, BinaryReaderEx br)
+
+		public int m_type;
+
+		public override void Read(PackFileDeserializer des, BinaryReaderEx br)
         {
             base.Read(des, br);
             br.ReadUInt64();
