@@ -6,7 +6,7 @@ using static SoulsAssetPipeline.Animation.HKX;
 
 namespace HKX2
 {
-    public partial class hclVirtualCollisionPointsDataBlock
+    public partial class hclVirtualCollisionPointsDataBlock : HavokObject
     {
         public float m_safeDisplacementRadius;
         public ushort m_startingVCPIndex;
@@ -14,7 +14,7 @@ namespace HKX2
     };
 
     // Structure for access to linearized dictionary of unique barycentric configurations
-    public partial class hclVirtualCollisionPointsDataBarycentricDictionaryEntry
+    public partial class hclVirtualCollisionPointsDataBarycentricDictionaryEntry : HavokObject
     {
         public ushort m_startingBarycentricIndex;
         public byte m_numBarycentrics;
@@ -22,7 +22,7 @@ namespace HKX2
 
 
     // A fan section that stores barycentrics that lie on a single triangle connected to a real particle
-    public partial class hclVirtualCollisionPointsDataTriangleFanSection
+    public partial class hclVirtualCollisionPointsDataTriangleFanSection : HavokObject
     {
         public List<ushort> m_oppositeRealParticleIndices;
         public ushort m_barycentricDictionaryIndex;
@@ -30,7 +30,7 @@ namespace HKX2
 
 
     // Fan of triangles around a real particle - this describes how to build a block of virtual collision points at run time
-    public partial class hclVirtualCollisionPointsDataTriangleFan
+    public partial class hclVirtualCollisionPointsDataTriangleFan : HavokObject
     {
         public ushort m_realParticleIndex;
         public ushort m_vcpStartIndex;
@@ -39,7 +39,7 @@ namespace HKX2
 
 
     // Fan of triangles around a real particle - this describes how to build a block of virtual collision points at run time
-    public partial class hclVirtualCollisionPointsDataTriangleFanLandscape
+    public partial class hclVirtualCollisionPointsDataTriangleFanLandscape : HavokObject
     {
         public ushort m_realParticleIndex;
         public ushort m_triangleStartIndex;
@@ -49,7 +49,7 @@ namespace HKX2
 
 
     // A fan section that stores barycentrics that lie on a single edge connected to a real particle
-    public partial class hclVirtualCollisionPointsDataEdgeFanSection
+    public partial class hclVirtualCollisionPointsDataEdgeFanSection : HavokObject
     {
         public ushort m_oppositeRealParticleIndex;
         public ushort m_barycentricDictionaryIndex;
@@ -57,7 +57,7 @@ namespace HKX2
 
 
     // Fan of edges around a real particle - this describes how to build a block of virtual collision points at run time
-    public partial class hclVirtualCollisionPointsDataEdgeFan
+    public partial class hclVirtualCollisionPointsDataEdgeFan : HavokObject
     {
         public ushort m_realParticleIndex;
         public ushort m_edgeStartIndex;
@@ -66,7 +66,7 @@ namespace HKX2
 
 
     // Fan of edges around a real particle - this describes how to build a block of virtual collision points at run time
-    public partial class hclVirtualCollisionPointsDataEdgeFanLandscape
+    public partial class hclVirtualCollisionPointsDataEdgeFanLandscape : HavokObject
 	{
         public ushort m_realParticleIndex;
         public ushort m_edgeStartIndex;
@@ -77,13 +77,13 @@ namespace HKX2
 
     // A pair of parametric co-ordinates that serves to position a point on the triangle basis,
     // (the basis is defined by two edges of the triangle)
-    public partial class hclVirtualCollisionPointsDataBarycentricPair
+    public partial class hclVirtualCollisionPointsDataBarycentricPair : HavokObject
     {
         public float m_u;
         public float m_v;
     };
 
-    public partial class hclVirtualCollisionPointsData
+    public partial class hclVirtualCollisionPointsData : HavokObject
     {
 		// Virtual Collision Points blocks - this is laid out for fast look-up at collision query time
 		public List<hclVirtualCollisionPointsDataBlock> m_blocks;

@@ -4,7 +4,7 @@ using System.Numerics;
 
 namespace HKX2
 {
-	public partial class hclSimulateOperatorConfig
+	public partial class hclSimulateOperatorConfig : HavokObject
 	{
 		/// Name of the config.
 		public string m_name;

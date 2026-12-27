@@ -4,25 +4,26 @@ using System.Numerics;
 
 namespace HKX2
 {
-    public partial class hclBoneSpaceDeformerlendEntryBlock
+    public partial class hclBoneSpaceDeformerBlendEntryBlock : HavokObject
     {        
         public List<ushort> m_vertexIndices;
         public List<ushort> m_boneIndices;
     }
 
-	public partial class hclBoneSpaceDeformerFourBlendEntryBlock : hclBoneSpaceDeformerlendEntryBlock
+	public partial class hclBoneSpaceDeformerFourBlendEntryBlock : hclBoneSpaceDeformerThreeBlendEntryBlock
 	{
 	}
 
-	public partial class hclBoneSpaceDeformerThreeBlendEntryBlock : hclBoneSpaceDeformerlendEntryBlock
+	public partial class hclBoneSpaceDeformerThreeBlendEntryBlock : hclBoneSpaceDeformerBlendEntryBlock
+	{
+		public List<byte> m_padding;
+	}
+
+	public partial class hclBoneSpaceDeformerTwoBlendEntryBlock : hclBoneSpaceDeformerBlendEntryBlock
 	{
 	}
 
-	public partial class hclBoneSpaceDeformerTwoBlendEntryBlock : hclBoneSpaceDeformerlendEntryBlock
-	{
-	}
-
-	public partial class hclBoneSpaceDeformerOneBlendEntryBlock : hclBoneSpaceDeformerlendEntryBlock
+	public partial class hclBoneSpaceDeformerOneBlendEntryBlock : hclBoneSpaceDeformerBlendEntryBlock
     {
     }
 

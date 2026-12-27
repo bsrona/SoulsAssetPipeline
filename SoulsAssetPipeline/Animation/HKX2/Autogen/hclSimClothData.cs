@@ -36,7 +36,7 @@ namespace HKX2
         public bool m_transferMotionEnabled;
         public bool m_landscapeCollisionEnabled;
         public bool m_pinchDetectionEnabled;
-        public List<hclVirtualCollisionPointsData> m_virtualCollisionPointsData;
+        public hclVirtualCollisionPointsData m_virtualCollisionPointsData;
 
         public override void Read(PackFileDeserializer des, BinaryReaderEx br)
         {

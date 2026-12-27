@@ -25,11 +25,6 @@ namespace HKX2
         public ShapeType m_shapeType;
         public bool m_applyNormalComponent;
 
-        public hclLocalRangeConstraintSet()
-        {
-
-        }
-        
         public override void Read(PackFileDeserializer des, BinaryReaderEx br)
         {
             base.Read(des, br);

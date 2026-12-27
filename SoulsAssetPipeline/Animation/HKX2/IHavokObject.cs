@@ -13,4 +13,22 @@ namespace HKX2
 
         void Write(PackFileSerializer s, BinaryWriterEx bw);
     }
+
+	public partial class HavokObject : IHavokObject
+	{
+		public virtual uint Signature
+		{
+			get => 0;
+		}
+
+		public virtual void Read(PackFileDeserializer des, BinaryReaderEx br)
+		{
+
+		}
+
+		public virtual void Write(PackFileSerializer s, BinaryWriterEx bw)
+		{
+
+		}
+	}
 }

@@ -6,7 +6,7 @@ using static SoulsAssetPipeline.Animation.HKX;
 
 namespace HKX2
 {
-    public partial class hclStateDependencyGraphBranch
+    public partial class hclStateDependencyGraphBranch : HavokObject
     {
         public int m_branchId;
         public List<int> m_stateOperatorIndices;

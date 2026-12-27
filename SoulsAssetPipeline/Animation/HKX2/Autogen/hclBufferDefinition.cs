@@ -4,6 +4,45 @@ using System.Numerics;
 
 namespace HKX2
 {
+    public enum hclBufferType
+    {
+            /// Invalid
+        Invalid = 0,
+
+            /// A buffer into the current positions of a simulation cloth. Buffers of this type can be instantiated
+            /// by calling hclSimClothInstance::createCurrentPositionsPlug(). The index of the simcloth instance is stored in "m_subtype".
+        ClothCurrentPositions = 1,
+
+            /// A buffer into the previous positions of a simulation cloth. Buffers of this type can be instantiated
+            /// by calling hclSimClothInstance::createPreviousPositionsPlug(). The index of the simcloth instance is stored in "m_subtype".
+        clothPreviousPositions,
+
+            /// Not used currently.
+        ClothdataPose,
+
+            /// A buffer into a display buffer. In Havok demos, a vertex set of a Havok HKG display object.
+            /// The name can be used to identify the display object; "m_subtype" specifies the vertex set (section).
+        Display,
+
+            /// A buffer into a static display buffer (a skin bind-pose mesh). In Havok demos, a mesh section of a Havok hkxMesh/hkxNode.
+            /// The name can be used to identify the mesh; "m_subtype" specifies the section index.
+        StaticDisplay,
+
+            /// A temporary buffer used to store positions at runtime.
+        ScratchBuffer,
+
+            /// A temporary buffer used to shadow user buffers.
+        Shadow,
+
+            /// A temporary buffer used to shadow user static buffers.
+        StaticShadow,
+
+            /// User-specific buffers should use indices >= to HCL_BUFFER_TYPE_USER_0.
+        User0 = 100,
+
+        User1,
+    };
+
     public partial class hclBufferDefinition : hkReferencedObject
     {
         public override uint Signature { get => 2135579644; }

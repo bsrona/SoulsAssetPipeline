@@ -4,38 +4,47 @@ using System.Numerics;
 
 namespace HKX2
 {
-	public partial class hclObjectSpaceDeformerBlendEntryBlock
+	public partial class hclObjectSpaceDeformerBlendEntryBlock : HavokObject
 	{
 		public List<ushort> m_vertexIndices;
 		public List<ushort> m_boneIndices;
+	};
+
+	public partial class hclObjectSpaceDeformerMultiByteBlendEntryBlock : hclObjectSpaceDeformerBlendEntryBlock
+	{
+		public List<byte> m_boneWeights;
+	};
+
+	public partial class hclObjectSpaceDeformerMultiShortBlendEntryBlock : hclObjectSpaceDeformerBlendEntryBlock
+	{
 		public List<ushort> m_boneWeights;
 	};
 
-	public partial class hclObjectSpaceDeformerEightBlendEntryBlock : hclObjectSpaceDeformerBlendEntryBlock
+	public partial class hclObjectSpaceDeformerEightBlendEntryBlock : hclObjectSpaceDeformerMultiShortBlendEntryBlock
 	{
 	};
 
-	public partial class hclObjectSpaceDeformerSevenBlendEntryBlock : hclObjectSpaceDeformerBlendEntryBlock
+	public partial class hclObjectSpaceDeformerSevenBlendEntryBlock : hclObjectSpaceDeformerMultiShortBlendEntryBlock
 	{
 	};
 
-	public partial class hclObjectSpaceDeformerSixBlendEntryBlock : hclObjectSpaceDeformerBlendEntryBlock
+	public partial class hclObjectSpaceDeformerSixBlendEntryBlock : hclObjectSpaceDeformerMultiShortBlendEntryBlock
 	{
 	};
 
-	public partial class hclObjectSpaceDeformerFiveBlendEntryBlock : hclObjectSpaceDeformerBlendEntryBlock
+	public partial class hclObjectSpaceDeformerFiveBlendEntryBlock : hclObjectSpaceDeformerMultiShortBlendEntryBlock
 	{
 	};
 
-	public partial class hclObjectSpaceDeformerFourBlendEntryBlock : hclObjectSpaceDeformerBlendEntryBlock
+	public partial class hclObjectSpaceDeformerFourBlendEntryBlock : hclObjectSpaceDeformerMultiByteBlendEntryBlock
 	{
 	};
 
-	public partial class hclObjectSpaceDeformerThreeBlendEntryBlock : hclObjectSpaceDeformerBlendEntryBlock
+	public partial class hclObjectSpaceDeformerThreeBlendEntryBlock : hclObjectSpaceDeformerMultiByteBlendEntryBlock
 	{
 	};
 
-	public partial class hclObjectSpaceDeformerTwoBlendEntryBlock : hclObjectSpaceDeformerBlendEntryBlock
+	public partial class hclObjectSpaceDeformerTwoBlendEntryBlock : hclObjectSpaceDeformerMultiByteBlendEntryBlock
 	{
 	};
 
@@ -54,7 +63,11 @@ namespace HKX2
             TWO_BLEND = 2,
             ONE_BLEND = 3,
             NEXT_SPU_BATCH = 4,
-        }
+			EIGHT_BLEND,
+			SEVEN_BLEND,
+			SIX_BLEND,
+			FIVE_BLEND,
+		}
 
 		public List<hclObjectSpaceDeformerEightBlendEntryBlock> m_eightBlendEntries;
 		public List<hclObjectSpaceDeformerSevenBlendEntryBlock> m_sevenBlendEntries;
